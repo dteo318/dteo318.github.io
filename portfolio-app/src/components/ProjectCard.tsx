@@ -52,7 +52,12 @@ export default function ProjectCard({
       </CardContent>
       <CardFooter>
         <Button asChild size="icon" className="hover:scale-105 hover:rotate-15">
-          <a target="_blank" href={githubLink}>
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href={githubLink}
+            aria-label={`View ${name} on GitHub`}
+          >
             <NewTabIcon />
           </a>
         </Button>

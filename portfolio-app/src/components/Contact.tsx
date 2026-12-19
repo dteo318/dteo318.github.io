@@ -22,7 +22,7 @@ export default function Contact() {
           </Link>
         </Button>
         <Button asChild size="icon" className="hover:scale-105 hover:rotate-15">
-          <Link href="https://github.com/dteo318">
+          <Link href="https://github.com/dteo318" aria-label="GitHub profile">
             <GithubIcon />
           </Link>
         </Button>
@@ -31,12 +31,18 @@ export default function Contact() {
           size="icon"
           className="hover:scale-105 hover:-rotate-15"
         >
-          <Link href="https://www.linkedin.com/in/danieltatloongteo/">
+          <Link
+            href="https://www.linkedin.com/in/danieltatloongteo/"
+            aria-label="LinkedIn profile"
+          >
             <LinkedInIcon />
           </Link>
         </Button>
         <Button asChild size="icon" className="hover:scale-105 hover:rotate-15">
-          <Link href="mailto:danieltatloongteo@outlook.com">
+          <Link
+            href="mailto:danieltatloongteo@outlook.com"
+            aria-label="Email Daniel Teo"
+          >
             <EmailIcon />
           </Link>
         </Button>

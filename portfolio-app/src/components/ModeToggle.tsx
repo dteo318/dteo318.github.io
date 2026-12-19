@@ -5,17 +5,16 @@ import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 
 export function ModeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
 
   const toggleTheme = () => {
-    console.log("Current theme:", theme);
-    setTheme(theme === "light" ? "dark" : "light");
+    setTheme(resolvedTheme === "light" ? "dark" : "light");
   };
 
   return (
     <Button
       variant="ghost"
-      className="dark:hover:brightness-200"
+      className="theme-toggle"
       size="icon"
       onClick={toggleTheme}
       aria-label="Toggle theme"

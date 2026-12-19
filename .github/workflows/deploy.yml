@@ -3,34 +3,57 @@ name: Deploy Next.js to GitHub Pages
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  verify:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./portfolio-app
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 22
+          cache: npm
+          cache-dependency-path: portfolio-app/package-lock.json
 
       - name: Install dependencies
         run: npm ci
-        working-directory: ./portfolio-app
 
-      - name: Build and export Next.js app
-        run: npm run build
-        working-directory: ./portfolio-app
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
 
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
+      - name: Typecheck, lint, unit tests, build, e2e, and a11y
+        run: npm run verify
+
+      - name: Upload verified static export
+        uses: actions/upload-pages-artifact@v4
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./portfolio-app/out
-          publish_branch: gh-pages
+          path: portfolio-app/out
+
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

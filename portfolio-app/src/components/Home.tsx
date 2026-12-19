@@ -41,7 +41,7 @@ export default function Home() {
           </Link>
         </Button>
         <Button asChild size="icon" className="hover:scale-105 hover:rotate-15">
-          <Link href="https://github.com/dteo318">
+          <Link href="https://github.com/dteo318" aria-label="GitHub profile">
             <GithubIcon />
           </Link>
         </Button>
@@ -50,7 +50,10 @@ export default function Home() {
           size="icon"
           className="hover:scale-105 hover:-rotate-15"
         >
-          <Link href="https://www.linkedin.com/in/danieltatloongteo/">
+          <Link
+            href="https://www.linkedin.com/in/danieltatloongteo/"
+            aria-label="LinkedIn profile"
+          >
             <LinkedInIcon />
           </Link>
         </Button>

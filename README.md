@@ -1,33 +1,38 @@
-# Portfolio
+# dteo318.github.io
 
-This is my personal website showcasing my projects, skills, and professional experience.
+Personal portfolio website for Daniel Teo — Full-Stack Product Engineer based in Seattle.
 
-Visit the deployed website at: https://dteo318.github.io
+Live site: [https://dteo318.github.io](https://dteo318.github.io)
 
-## Features
-
-- Interactive timeline of my work experience and internships
-- Project portfolio with links to GitHub repositories
-- Skill cards highlighting technologies and tools I use
-- Responsive design with dark mode support
-
-## Technologies Used
-
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-- shadcn/ui
-
-## Getting Started
-
-To run the project locally:
+## Getting started
 
 ```bash
-git clone https://github.com/dteo318/portfolio.git
-cd portfolio-app
+git clone https://github.com/dteo318/dteo318.github.io.git
+cd dteo318.github.io/portfolio-app
 npm install
 npm run dev
 ```
 
-Then open http://localhost:3000 in your browser.
+Open `http://localhost:3000`.
+
+## Verification
+
+Run the full verification suite from `portfolio-app/`:
+
+```bash
+npm run verify        # typecheck, lint, unit tests, static build, e2e, and a11y checks
+npm run screenshots   # capture multi-viewport light/dark screenshots into artifacts/screenshots/
+```
+
+For first-time browser testing on a fresh machine, run `npx playwright install chromium`.
+
+## Docs & agent workflow
+
+Start with [AGENTS.md](AGENTS.md) and the docs under [docs/](docs/):
+
+- [docs/product.md](docs/product.md)
+- [docs/content.md](docs/content.md)
+- [docs/design-system.md](docs/design-system.md)
+- [docs/animation.md](docs/animation.md)
+- [docs/architecture.md](docs/architecture.md)
+- [docs/verification.md](docs/verification.md)
